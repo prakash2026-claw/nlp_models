@@ -34,10 +34,12 @@ st.write("Fill out the client realted details below to check the Item Category F
 # 2. Build the Form Interface
 with st.form("prediction_form"):
     st.subheader("Text Inputs")
-    col3 = st.columns(1)
+    col3,col4 = st.columns(2)
     
     with col3:
-        text = st.text_area("text", "Брюки с заниженной посадкой в молочном цвете")     
+        text = st.text_input("text", "Брюки с заниженной посадкой в молочном цвете")     
+
+    with col4:
 
     # Submit button for the form
     submit_button = st.form_submit_button("Predict Item Category From Description")
