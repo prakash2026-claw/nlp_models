@@ -37,7 +37,7 @@ with st.form("prediction_form"):
     col3 = st.columns(1)
     
     with col3:
-        text = st.text_input("text", 'Брюки с заниженной посадкой в молочном цвете')     
+        text = st.text_area("text", "Брюки с заниженной посадкой в молочном цвете")     
 
     # Submit button for the form
     submit_button = st.form_submit_button("Predict Item Category From Description")
