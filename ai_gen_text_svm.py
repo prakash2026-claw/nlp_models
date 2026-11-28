@@ -65,4 +65,5 @@ if submit_button:
         # st.metric(label="Prediction Confidence Scores", value=f"Class 0 Score:{prediction_score_0}, Class 1 Score:{prediction_score_1}")
         st.info("Few useful plots:")
         st.image("ai_gen_text_feature.png")
+        st.image("ai_gen_text_matrix.png")
       
