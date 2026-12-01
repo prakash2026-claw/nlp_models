@@ -4,7 +4,7 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 # Set page configurations
-st.set_page_config(page_title="Item Category From Description Predictor", layout="centered")
+st.set_page_config(page_title="Item Category From Description Predictor", layout="wide")
 
 # 1. Load the trained PyCaret model (cached so it only loads once)
 @st.cache_resource
@@ -75,10 +75,10 @@ with right_col:
 # 3. Handle Prediction Logic upon form submission
 if submit_button:
     # Compile the form inputs into a dictionary matching your PyCaret model's features
-    input_data = {'text': text}    
+    # input_data = {'text': text}    
     
     # Convert input dict to DataFrame
-    df = pd.DataFrame([input_data])
+    df = pd.DataFrame([user_inputs])
     
     # with st.spinner("Calculating risk..."):
     with result_box.container():        
