@@ -75,10 +75,10 @@ with right_col:
 # 3. Handle Prediction Logic upon form submission
 if submit_button:
     # Compile the form inputs into a dictionary matching your PyCaret model's features
-    input_data = {'text': text}    
+    # input_data = {'text': text}    
     
     # Convert input dict to DataFrame
-    df = pd.DataFrame([input_data])
+    df = pd.DataFrame([user_inputs])
     
     # with st.spinner("Calculating risk..."):
     with result_box.container():        
