@@ -1,6 +1,7 @@
 import pandas as pd
 from pycaret.classification import load_model, predict_model
 import streamlit as st
+import streamlit.components.v1 as components
 
 # Set page configurations
 st.set_page_config(page_title="Item Category From Description Predictor", layout="centered")
@@ -22,25 +23,54 @@ mephl_russian_sample_train = pd.read_csv("mephl_russian_sample_train.csv")
 mephl_russian_sample_test = pd.read_csv("mephl_russian_sample_test.csv")
 
 with st.expander("View Sample Train Data. Target column name: subject"):
-    st.info("Copy & paste values below to test")
+    st.info("chose rows from below selection box to test model")
     st.dataframe(mephl_russian_sample_train, hide_index=True, use_container_width=True)
 
 with st.expander("View Sample Unseen Data"):
-    st.info("Copy & paste values below to test")
+    st.info("chose rows from below selection box to test model")
     st.dataframe(mephl_russian_sample_test, hide_index=True, use_container_width=True)
 
-st.write("Fill out the client realted details below to check the Item Category From Description prediction.")
+# st.write("Fill out the client realted details below to check the Item Category From Description prediction.")
 
-# 2. Build the Form Interface
-with st.form("prediction_form"):
-    st.subheader("Text Inputs")
-    col3, = st.columns(1)
+# 1. Let user choose between Train or Test sample
+dataset_choice = st.radio("Choose dataset:", ["Train", "Test"], horizontal=True)
+sample_df = mephl_russian_sample_train if dataset_choice == "Train" else mephl_russian_sample_test
+
+# sample_df = elec_gen_sample_train  #for only train case. for both cases see above.
+
+# 2. Let the user pick a row index
+selected_idx = st.selectbox("Select a row to predict:", sample_df.index)
+selected_row = sample_df.loc[selected_idx]
+
+left_col, right_col = st.columns([2, 1])
+
+with left_col:
+    # 1. Reserve a spot ABOVE the form
+    result_box = st.empty()
+
+with right_col:
+    # 3. Dynamically build the form with all columns from that row
+    with st.form("prediction_form"):
     
-    with col3:
-        text = st.text_input("text", "Брюки с заниженной посадкой в молочном цвете")     
-
-    # Submit button for the form
-    submit_button = st.form_submit_button("Predict Item Category From Description")
+        # Submit button for the form
+        submit_button = st.form_submit_button("Predict")
+        st.write("Selected data is ...",dataset_choice,", row is...",selected_idx)
+        
+        user_inputs = {}
+        
+        for col in sample_df.columns:
+            val = selected_row[col]
+            is_null = pd.isna(val)
+            
+            if pd.api.types.is_integer_dtype(sample_df[col]):
+                user_inputs[col] = st.number_input(col, value=None if is_null else int(val), step=1)
+            elif pd.api.types.is_float_dtype(sample_df[col]):
+                user_inputs[col] = st.number_input(col, value=None if is_null else float(val), step=0.01)
+            else:
+                user_inputs[col] = st.text_input(col, value="" if is_null else str(val)) 
+    
+        # # Submit button for the form  #this button moved to top of form.
+        # submit_button = st.form_submit_button("Predict")
 
 # 3. Handle Prediction Logic upon form submission
 if submit_button:
@@ -50,7 +80,8 @@ if submit_button:
     # Convert input dict to DataFrame
     df = pd.DataFrame([input_data])
     
-    with st.spinner("Calculating risk..."):
+    # with st.spinner("Calculating risk..."):
+    with result_box.container():        
         # Make the prediction using PyCaret
         predictions = predict_model(model, data=df,round=2,raw_score=True)
         # predictions = predict_model(model, data=df,round=2)
