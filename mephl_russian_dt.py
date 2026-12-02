@@ -70,7 +70,7 @@ with right_col:
                 user_inputs[col] = st.text_input(col, value="" if is_null else str(val)) 
     
         # # Submit button for the form  #this button moved to top of form.
-        # submit_button = st.form_submit_button("Predict")
+        # submit_button = st.form_submit_button(label="🚀 Predict",type="primary")
 
 # 3. Handle Prediction Logic upon form submission
 if submit_button:
