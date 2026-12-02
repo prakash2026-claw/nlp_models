@@ -53,7 +53,7 @@ with right_col:
     with st.form("prediction_form"):
     
         # Submit button for the form
-        submit_button = st.form_submit_button("Predict")
+        submit_button = st.form_submit_button(label="🚀 Predict",type="primary")
         st.write("Selected data is ...",dataset_choice,", row is...",selected_idx)
         
         user_inputs = {}
@@ -91,7 +91,7 @@ if submit_button:
         
         # Display the result to the user
         st.success("### Prediction Complete!")
-        st.metric(label="Popularity Score of Restaurant Dishes Result", value=f"Response: {prediction_label}")
+        st.metric(label="Popularity Score of Restaurant Dishes Result", value=f"dish_market_success_score: {prediction_label}")
         # st.metric(label="Risk Status Result", value=f"Class: {prediction_label}")
         # st.metric(label="Prediction Confidence Scores", value=f"Class 0 Score:{prediction_score_0}, Class 1 Score:{prediction_score_1}")
         st.info("Few useful plots:")
